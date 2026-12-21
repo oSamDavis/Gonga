@@ -4,7 +4,7 @@
 #include "utils/sceneparser.h"
 #include "camera/camera.h"
 #include "objects/shape.h"
-#include "bvh.h"
+#include "accel/bvh/bvh.h"
 #include "utils/imagereader.h"
 
 #include <memory> // <- for unique ptr
