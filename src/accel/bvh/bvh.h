@@ -5,6 +5,7 @@
 #include <limits>
 #include <optional>
 #include "utils/ray.h"
+#include "intersect/intersect.h"
 #include <vector>
 #include <memory>
 
@@ -53,15 +54,30 @@ class BVH
 public:
     BVH();
 
-    std::unique_ptr<BVHNode> root;
-
     // construction phase
     void construct(const std::vector<AABB>& objects_world_bounding_boxes);
 
-    // construction phase
+    // construction phase:
     std::unique_ptr<BVHNode> construct_node(const std::vector<AABB>& objects_world_bounding_boxes,
                                             std::vector<int> object_indices,
                                             int depth);
+
+    // Finds the closest object hit by this ray, searching the whole tree.
+    // max_t: only hits closer than this count.
+    std::optional<Hit> closest_hit(const Ray &ray,
+                                   const std::vector<ObjectRenderData> &objects,
+                                   float max_t) const;
+
+private:
+    std::unique_ptr<BVHNode> root;
+
+    // traversal phase:
+    // Finds the closest object hit by this ray, starting from node.
+    // closest_t: closest t found so far.
+    std::optional<Hit> bvh_traverse(const BVHNode *node,
+                                    const Ray &ray,
+                                    const std::vector<ObjectRenderData> &objects,
+                                    float closest_t) const;
 };
 
 #endif // BVH_H

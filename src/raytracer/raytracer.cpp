@@ -459,9 +459,7 @@ std::optional<Hit> RayTracer::search_scene_for_object_hit(const Ray &ray, float 
 
     if (m_config.enableAcceleration)
     {
-        hit = bvh_traverse(scene.getBVH().root.get(),
-                           ray, scene.getObjectRenderData(),
-                           radius);
+        hit = scene.getBVH().closest_hit(ray, scene.getObjectRenderData(), radius);
     }
     else
     {

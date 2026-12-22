@@ -53,7 +53,8 @@ add_executable(${PROJECT_NAME}
   src/raytracer/objects/cube.h src/raytracer/objects/cube.cpp
   src/raytracer/raytrace_utils.cpp
   src/raytracer/raytrace_utils.h
-  src/raytracer/bvh.h src/raytracer/bvh.cpp
+  src/intersect/intersect.h src/intersect/intersect.cpp
+  src/accel/bvh/bvh.h src/accel/bvh/bvh.cpp
   template_inis/intersect/recursive_sphere_4_on.ini
   template_inis/intersect/recursive_sphere_4_off.ini
   template_inis/illuminate/refract1.ini
